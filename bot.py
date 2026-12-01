@@ -3,6 +3,28 @@ import json
 import os
 import subprocess
 import time
+import threading
+from http.server import BaseHTTPRequestHandler, HTTPServer
+4. Neeche `while True:` se pehle (`set_bot_commands()` ke baad) ye code chipka do:
+   ```python
+   class HealthHandler(BaseHTTPRequestHandler):
+
+     def do_GET(self):
+       self.send_response(200)
+       self.end_headers()
+       self.wfile.write(b"OK")
+
+     def log_message(self, format, *args):
+       return
+
+
+   def start_health_server():
+     port = int(os.environ.get("PORT", "10000"))
+     server = HTTPServer(("0.0.0.0", port), HealthHandler)
+     threading.Thread(target=server.serve_forever, daemon=True).start()
+
+
+   start_health_server()
 import urllib.parse
 import urllib.request
 
